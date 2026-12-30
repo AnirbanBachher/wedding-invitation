@@ -7,13 +7,13 @@ export const wedding = {
   // The couple
   bride: {
     name: 'Manisha',
-    parents: 'daughter of Mr.Kanak Kumar Giri & Mrs. Kaveri Giri',
-    photo: '', // optional: put an image URL here, or leave '' for a placeholder monogram
+    parents: 'Daughter of Mr.Kanak Kumar Giri & Mrs. Kaveri Giri',
+    photo: '/profile-manisha.jpg',
   },
   groom: {
     name: 'Anirban',
-    parents: 'son of Mr.Sanjay Bachher & Mrs.Kajali Bachher',
-    photo: '',
+    parents: 'Son of Mr.Sanjay Bachher & Mrs.Kajali Bachher',
+    photo: '/profile-anirban.jpg',
   },
 
   // Big day — ISO format: YYYY-MM-DDTHH:mm:ss (used by the countdown)
@@ -68,8 +68,15 @@ export const wedding = {
     deadline: 'by 15 February 2027',
   },
 
-  // Gallery — add image URLs; empty array shows elegant placeholders
-  gallery: [],
+  // Gallery — moments photos
+  gallery: [
+    '/moment-1.jpg',
+    '/moment-2.jpg',
+    '/moment-3.jpg',
+    '/moment-4.jpg',
+    '/moment-5.jpg',
+    '/moment-6.jpg',
+  ],
 
   closing:
     'আপনার আশীর্বাদ ও ভালোবাসায় আমাদের নতুন জীবন শুরু হোক। With your blessings and love, we begin our new life.',

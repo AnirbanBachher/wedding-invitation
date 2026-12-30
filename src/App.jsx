@@ -3,6 +3,7 @@ import Nav from './components/Nav.jsx'
 import Gate from './components/Gate.jsx'
 import Hero from './components/Hero.jsx'
 import Invitation from './components/Invitation.jsx'
+import VideoSection from './components/VideoSection.jsx'
 import Couple from './components/Couple.jsx'
 import Events from './components/Events.jsx'
 import Venue from './components/Venue.jsx'
@@ -27,6 +28,7 @@ export default function App() {
       <main>
         <Hero entered={heroEntered} />
         <Invitation />
+        <VideoSection />
         <Couple />
         <Events />
         <Venue />
