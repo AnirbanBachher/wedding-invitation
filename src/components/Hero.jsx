@@ -32,13 +32,15 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero__inner">
-        <span className="hero__shubho">॥ শুভ বিবাহ ॥</span>
+        <span className="hero__om">ওঁ</span>
+        <span className="hero__shubho">শুভ বিবাহ</span>
         <p className="hero__eyebrow">We&apos;re getting married</p>
         <h1 className="hero__names">
           {wedding.bride.name}
           <span className="hero__amp">&amp;</span>
           {wedding.groom.name}
         </h1>
+        <div className="hero__divider" />
         <p className="hero__date">{wedding.dateLabel}</p>
         <p className="hero__venue">
           {wedding.venue.name} · {wedding.venue.address}
