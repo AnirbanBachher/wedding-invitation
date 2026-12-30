@@ -6,19 +6,19 @@
 export const wedding = {
   // The couple
   bride: {
-    name: 'Priya',
-    parents: 'daughter of Mr. & Mrs. Sharma',
+    name: 'Manisha',
+    parents: 'daughter of Mr. & Mrs. Giri',
     photo: '', // optional: put an image URL here, or leave '' for a placeholder monogram
   },
   groom: {
-    name: 'Arjun',
-    parents: 'son of Mr. & Mrs. Verma',
+    name: 'Anirban',
+    parents: 'son of Mr. & Mrs. Bachher',
     photo: '',
   },
 
   // Big day — ISO format: YYYY-MM-DDTHH:mm:ss (used by the countdown)
-  date: '2026-11-24T18:00:00',
-  dateLabel: 'Tuesday, 24 November 2026',
+  date: '2027-03-09T18:00:00',
+  dateLabel: 'Tuesday, 9 March 2027',
 
   tagline: 'Two hearts, one journey',
 
@@ -29,14 +29,14 @@ export const wedding = {
   // Events / schedule
   events: [
     {
-      title: 'Mehndi & Sangeet',
-      date: '23 November 2026',
+      title: 'Wedding Ceremony',
+      date: '9 March 2027',
       time: '6:00 PM onwards',
       note: 'An evening of music, colour and dance.',
     },
     {
-      title: 'Wedding Ceremony',
-      date: '24 November 2026',
+      title: 'Reception',
+      date: '11 March 2027',
       time: '6:00 PM onwards',
       note: 'The main celebration — dinner to follow.',
     },
@@ -47,10 +47,10 @@ export const wedding = {
 
   // Venue
   venue: {
-    name: 'Maihar Garden Resort',
-    address: 'Deoghar, Jharkhand',
+    name: 'Surya Mandir',
+    address: 'Jamshedpur, Jharkhand',
     blurb:
-      'A serene resort surrounded by greenery. We also recommend a visit to the nearby Baba Baidyanath temple.',
+      'A serene place surrounded by greenery.',
     mapsUrl: 'https://maps.google.com/?q=Maihar+Garden+Resort+Deoghar',
   },
 
