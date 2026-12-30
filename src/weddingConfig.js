@@ -20,38 +20,44 @@ export const wedding = {
   date: '2027-03-09T18:00:00',
   dateLabel: 'Tuesday, 9 March 2027',
 
-  tagline: 'Two hearts, one journey',
+  tagline: 'দুটি হৃদয়, একটি যাত্রা — Two hearts, one journey',
 
   // A short invitation line
   invitation:
-    'Together with their families, we joyfully invite you to celebrate the beginning of our forever.',
+    'With the blessings of our families and the warmth of our traditions, we joyfully invite you to witness and celebrate the beginning of our forever together.',
 
   // Events / schedule
   events: [
     {
+      title: 'Aashirbaad',
+      date: '8 March 2027',
+      time: '11:00 AM onwards',
+      note: 'Blessings ceremony with family elders — the sacred start of our union.',
+    },
+    {
       title: 'Wedding Ceremony',
       date: '9 March 2027',
       time: '6:00 PM onwards',
-      note: 'An evening of music, colour and dance.',
+      note: 'The main Bengali wedding rituals — shubho drishti, sindoor daan & saptapadi.',
     },
     {
       title: 'Reception',
       date: '11 March 2027',
       time: '6:00 PM onwards',
-      note: 'The main celebration — dinner to follow.',
+      note: 'An evening of celebration, music and dinner with family and friends.',
     },
   ],
 
   dressCode:
-    'Not mandatory, but we would love for everyone to dress in warm festive tones for the photographs.',
+    'We warmly encourage traditional attire — sarees, dhotis, kurtas, and ethnic festive wear in warm reds, yellows and whites. Coordinated photos are a cherished part of our celebration.',
 
   // Venue
   venue: {
     name: 'Surya Mandir',
     address: 'Jamshedpur, Jharkhand',
     blurb:
-      'A serene place surrounded by greenery.',
-    mapsUrl: 'https://maps.google.com/?q=Maihar+Garden+Resort+Deoghar',
+      'A serene and sacred setting nestled amid greenery — the perfect backdrop for the beginning of a beautiful new chapter.',
+    mapsUrl: 'https://maps.google.com/?q=Surya+Mandir+Jamshedpur',
   },
 
   // RSVP — a mailto that opens the guest's email app, or paste a Google Form URL
@@ -59,12 +65,12 @@ export const wedding = {
     useForm: false, // set true and fill formUrl to use a form instead of email
     formUrl: '',
     email: 'rsvp@example.com',
-    deadline: 'by 1 November 2026',
+    deadline: 'by 15 February 2027',
   },
 
   // Gallery — add image URLs; empty array shows elegant placeholders
   gallery: [],
 
   closing:
-    'With love and anticipation, we look forward to sharing this joyous day with you.',
+    'আপনার আশীর্বাদ ও ভালোবাসায় আমাদের নতুন জীবন শুরু হোক। With your blessings and love, we begin our new life.',
 }

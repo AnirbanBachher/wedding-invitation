@@ -31,9 +31,9 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero">
-      <div className="hero__overlay" />
       <div className="hero__inner">
-        <p className="hero__eyebrow">We're getting married</p>
+        <span className="hero__shubho">॥ শুভ বিবাহ ॥</span>
+        <p className="hero__eyebrow">We&apos;re getting married</p>
         <h1 className="hero__names">
           {wedding.bride.name}
           <span className="hero__amp">&amp;</span>
@@ -45,7 +45,7 @@ export default function Hero() {
         </p>
 
         {t.done ? (
-          <p className="hero__married">Just married! 🎉</p>
+          <p className="hero__married">শুভ বিবাহ সম্পন্ন! 🌺</p>
         ) : (
           <div className="countdown">
             {units.map((u) => (
@@ -60,12 +60,8 @@ export default function Hero() {
         )}
 
         <div className="hero__cta">
-          <a href="#events" className="btn">
-            View Events
-          </a>
-          <a href="#rsvp" className="btn btn--ghost">
-            RSVP
-          </a>
+          <a href="#events" className="btn">View Events</a>
+          <a href="#rsvp" className="btn btn--ghost">RSVP</a>
         </div>
       </div>
       <a href="#story" className="hero__scroll" aria-label="Scroll down">
