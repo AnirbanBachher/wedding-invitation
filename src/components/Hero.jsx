@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { wedding } from '../weddingConfig.js'
 
 function AlponaDivider() {
@@ -26,10 +26,25 @@ function getRemaining(target) {
 export default function Hero({ entered }) {
   const target = new Date(wedding.date).getTime()
   const [t, setT] = useState(() => getRemaining(target))
+  const [panelVisible, setPanelVisible] = useState(false)
+  const panelRef = useRef(null)
+
   useEffect(() => {
     const id = setInterval(() => setT(getRemaining(target)), 1000)
     return () => clearInterval(id)
   }, [target])
+
+  // Reveal panel when it scrolls into view
+  useEffect(() => {
+    const el = panelRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setPanelVisible(true); io.disconnect() } },
+      { threshold: 0.1 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   const units = [
     { label: 'Days',    value: t.days },
@@ -41,57 +56,62 @@ export default function Hero({ entered }) {
   return (
     <section id="home" className="hero">
 
-      {/* AI-generated full-bleed background image */}
-      <div className="hero__bg">
-        <img src="/scene.jpg" alt="Bengali wedding illustration" className="hero__bg-img"/>
-        {/* Dark gradient overlay at top for nav readability + bottom for text panel */}
-        <div className="hero__bg-overlay"/>
+      {/* ── Layer 1: full-viewport sticky image ── */}
+      <div className="hero__scene-wrap">
+        <div className="hero__bg">
+          <img src="/scene.jpg" alt="Bengali wedding illustration" className="hero__bg-img"/>
+          <div className="hero__bg-overlay"/>
+        </div>
+
+        {/* Scroll hint */}
+        <a href="#hero-panel" className="hero__scroll" aria-label="Scroll down"><span/></a>
       </div>
 
-      {/* Central text panel — sits in the arch/arch area of the image */}
-      <div className={`hero__panel${entered ? ' hero__panel--entered' : ''}`}>
+      {/* ── Layer 2: invitation panel scrolls into view ── */}
+      <div id="hero-panel" className="hero__panel-section">
+        <div
+          ref={panelRef}
+          className={`hero__panel${entered && panelVisible ? ' hero__panel--entered' : ''}`}
+        >
+          <div className="hero__panel-frame">
 
-        {/* Thin gold border frame inside panel */}
-        <div className="hero__panel-frame">
+            <span className="hero__om">ওঁ</span>
+            <p className="hero__eyebrow">We&apos;re getting married</p>
 
-          <span className="hero__om">ওঁ</span>
+            <h1 className="hero__names">
+              <span className="hero__name-bride">{wedding.bride.name}</span>
+              <span className="hero__amp">&amp;</span>
+              <span className="hero__name-groom">{wedding.groom.name}</span>
+            </h1>
 
-          <p className="hero__eyebrow">We&apos;re getting married</p>
+            <div className="hero__alpona-line"><AlponaDivider/></div>
 
-          <h1 className="hero__names">
-            <span className="hero__name-bride">{wedding.bride.name}</span>
-            <span className="hero__amp">&amp;</span>
-            <span className="hero__name-groom">{wedding.groom.name}</span>
-          </h1>
+            <p className="hero__date">{wedding.dateLabel}</p>
+            <p className="hero__venue">{wedding.venue.name} · {wedding.venue.address}</p>
 
-          <div className="hero__alpona-line"><AlponaDivider/></div>
+            {t.done ? (
+              <p className="hero__married">শুভ বিবাহ সম্পন্ন!</p>
+            ) : (
+              <div className="countdown">
+                {units.map((u, i) => (
+                  <div className="countdown__unit" key={u.label}
+                    style={entered && panelVisible ? {animation:`popIn 0.4s cubic-bezier(.22,1,.36,1) both`, animationDelay:`${0.6 + i*0.1}s`} : {}}>
+                    <span className="countdown__num">{String(u.value).padStart(2,'0')}</span>
+                    <span className="countdown__label">{u.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
 
-          <p className="hero__date">{wedding.dateLabel}</p>
-          <p className="hero__venue">{wedding.venue.name} · {wedding.venue.address}</p>
-
-          {t.done ? (
-            <p className="hero__married">শুভ বিবাহ সম্পন্ন!</p>
-          ) : (
-            <div className="countdown">
-              {units.map((u, i) => (
-                <div className="countdown__unit" key={u.label}
-                  style={entered ? {animation:`popIn 0.4s cubic-bezier(.22,1,.36,1) both`, animationDelay:`${2.55 + i*0.1}s`} : {}}>
-                  <span className="countdown__num">{String(u.value).padStart(2,'0')}</span>
-                  <span className="countdown__label">{u.label}</span>
-                </div>
-              ))}
+            <div className="hero__cta">
+              <a href="#events" className="btn">View Events</a>
+              <a href="#rsvp" className="btn btn--ghost">RSVP</a>
             </div>
-          )}
 
-          <div className="hero__cta">
-            <a href="#events" className="btn">View Events</a>
-            <a href="#rsvp" className="btn btn--ghost">RSVP</a>
           </div>
-
         </div>
       </div>
 
-      <a href="#story" className="hero__scroll" aria-label="Scroll down"><span/></a>
     </section>
   )
 }
