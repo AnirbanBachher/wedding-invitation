@@ -349,11 +349,17 @@ a { color: inherit; }
 }
 .hero__cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-/* ── Marigold garland at the bottom of card ─ */
+/* ── Illustrated Kolkata scene at bottom of card ── */
+.hero__scene {
+  width: 100%;
+  position: relative;
+  margin-top: 0.8rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Marigold garland (kept for entrance animation selector) ─ */
 .hero__garland {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 60px;
   pointer-events: none;
   z-index: 3;
 }
@@ -369,8 +375,8 @@ a { color: inherit; }
 }
 .hero__corner--tl { top: 16px; left: 16px; }
 .hero__corner--tr { top: 16px; right: 16px; transform: scaleX(-1); }
-.hero__corner--bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
-.hero__corner--br { bottom: 16px; right: 16px; transform: scale(-1,-1); }
+.hero__corner--bl { bottom: 16px; left: 16px; transform: scaleY(-1); opacity: 0.3; }
+.hero__corner--br { bottom: 16px; right: 16px; transform: scale(-1,-1); opacity: 0.3; }
 
 /* hero scroll indicator */
 .hero__scroll {
