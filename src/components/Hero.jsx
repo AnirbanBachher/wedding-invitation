@@ -198,7 +198,7 @@ function getRemaining(target) {
   return { days: Math.floor(s/86400), hours: Math.floor((s%86400)/3600), minutes: Math.floor((s%3600)/60), seconds: s%60, done: diff===0 }
 }
 
-export default function Hero() {
+export default function Hero({ entered }) {
   const target = new Date(wedding.date).getTime()
   const [t, setT] = useState(() => getRemaining(target))
   useEffect(() => { const id = setInterval(() => setT(getRemaining(target)), 1000); return () => clearInterval(id) }, [target])
@@ -213,7 +213,7 @@ export default function Hero() {
     <section id="home" className="hero">
 
       {/* Illustrated card */}
-      <div className="hero__card">
+      <div className={`hero__card${entered ? ' hero__card--entered' : ''}`}>
 
         {/* Corner lotuses */}
         <div className="hero__corner hero__corner--tl" style={{color:'var(--gold)'}}><CornerLotus/></div>
@@ -222,7 +222,7 @@ export default function Hero() {
         <div className="hero__corner hero__corner--br" style={{color:'var(--gold)'}}><CornerLotus/></div>
 
         {/* Mango leaf toran at very top */}
-        <div style={{width:'100%', marginTop:'-3px'}}>
+        <div className="hero__toran" style={{width:'100%', marginTop:'-3px'}}>
           <MangoLeafToran/>
         </div>
 
@@ -244,12 +244,12 @@ export default function Hero() {
           <p className="hero__eyebrow">We&apos;re getting married</p>
 
           <h1 className="hero__names">
-            {wedding.bride.name}
+            <span className="hero__name-bride">{wedding.bride.name}</span>
             <span className="hero__amp">&amp;</span>
-            {wedding.groom.name}
+            <span className="hero__name-groom">{wedding.groom.name}</span>
           </h1>
 
-          <AlponaDivider/>
+          <div className="hero__alpona-line"><AlponaDivider/></div>
 
           <p className="hero__date">{wedding.dateLabel}</p>
           <p className="hero__venue">{wedding.venue.name} · {wedding.venue.address}</p>

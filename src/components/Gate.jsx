@@ -94,7 +94,7 @@ function DoorPattern({ flip }) {
   )
 }
 
-export default function Gate() {
+export default function Gate({ onGone }) {
   const skip = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('preview')
   const [state, setState] = useState(skip ? 'gone' : 'closed')
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -102,7 +102,8 @@ export default function Gate() {
   function open() {
     if (state !== 'closed') return
     setState('opening')
-    setTimeout(() => setState('gone'), reduce ? 0 : 2200)
+    const delay = reduce ? 0 : 2200
+    setTimeout(() => { setState('gone'); onGone?.() }, delay)
   }
 
   useEffect(() => {
