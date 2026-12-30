@@ -1,4 +1,5 @@
 import Nav from './components/Nav.jsx'
+import Gate from './components/Gate.jsx'
 import Hero from './components/Hero.jsx'
 import Invitation from './components/Invitation.jsx'
 import Couple from './components/Couple.jsx'
@@ -13,6 +14,7 @@ export default function App() {
   useReveal()
   return (
     <>
+      <Gate />
       <Nav />
       <main>
         <Hero />

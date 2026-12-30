@@ -674,6 +674,149 @@ a { color: inherit; }
   100% { opacity: 0; transform: translate(-50%, 14px); }
 }
 
+/* ── Palace Gate ────────────────────────────── */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gate__door {
+  flex: 1;
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 36%, rgba(212,168,75,.15) 37% 39%, transparent 40%) 0 0 / 72px 72px,
+    linear-gradient(90deg, rgba(212,168,75,.2) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(0deg,  rgba(212,168,75,.2) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(160deg, #e8001f 0%, #c0001a 45%, #8b0014 100%);
+  border: 3px solid var(--gold-soft);
+}
+.gate__door::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(212,168,75,.5);
+  pointer-events: none;
+}
+.gate__door--l::before {
+  content: '';
+  position: absolute;
+  right: -1px; top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 56px;
+  border-radius: 0 28px 28px 0;
+  box-shadow: 4px 0 0 var(--gold-soft);
+  pointer-events: none;
+  z-index: 2;
+}
+.gate__door--r::before {
+  content: '';
+  position: absolute;
+  left: -1px; top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 56px;
+  border-radius: 28px 0 0 28px;
+  box-shadow: -4px 0 0 var(--gold-soft);
+  pointer-events: none;
+  z-index: 2;
+}
+.gate--open .gate__door--l {
+  animation: gateOpenL 1.6s cubic-bezier(.7, 0, .3, 1) .3s forwards;
+}
+.gate--open .gate__door--r {
+  animation: gateOpenR 1.6s cubic-bezier(.7, 0, .3, 1) .3s forwards;
+}
+
+.gate__seal {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-pale) 0%, var(--gold-soft) 55%, var(--gold) 100%);
+  box-shadow:
+    0 0 0 6px var(--red-deep),
+    0 0 0 9px var(--gold-soft),
+    0 12px 40px rgba(0,0,0,.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--red-deep);
+  z-index: 10;
+  pointer-events: none;
+}
+.gate--open .gate__seal {
+  animation: sealPop .45s ease-in .25s forwards;
+}
+.gate__seal-monogram {
+  font-family: var(--script);
+  font-size: 2.8rem;
+  line-height: 1;
+  display: block;
+}
+.gate__seal-date {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  opacity: 0.75;
+}
+
+.gate__tap {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(50% + 100px);
+  margin: 0;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+.gate__tap > span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 22px;
+  border: 1px solid rgba(212,168,75,.65);
+  border-radius: 999px;
+  background: rgba(0,0,0,.2);
+  backdrop-filter: blur(4px);
+  animation: tapPulse 1.8s ease-in-out infinite;
+}
+.gate__tap-en {
+  color: var(--gold-pale);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.gate__tap-bn {
+  color: rgba(255,255,255,.8);
+  font-family: var(--bengali);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+.gate--open .gate__tap {
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+@keyframes gateOpenL  { to { transform: translateX(-102%); } }
+@keyframes gateOpenR  { to { transform: translateX(102%); } }
+@keyframes sealPop    { to { transform: translate(-50%, -50%) scale(1.4); opacity: 0; } }
+@keyframes tapPulse   { 50% { transform: scale(1.06); box-shadow: 0 0 20px rgba(212,168,75,.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate--open { display: none; }
+}
+
 /* ── Mobile nav ────────────────────────────── */
 @media (max-width: 760px) {
   .nav__toggle { display: flex; }
