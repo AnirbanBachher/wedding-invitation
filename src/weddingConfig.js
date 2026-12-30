@@ -7,12 +7,12 @@ export const wedding = {
   // The couple
   bride: {
     name: 'Manisha',
-    parents: 'daughter of Mr. & Mrs. Giri',
+    parents: 'daughter of Mr.Kanak Kumar Giri & Mrs. Kaveri Giri',
     photo: '', // optional: put an image URL here, or leave '' for a placeholder monogram
   },
   groom: {
     name: 'Anirban',
-    parents: 'son of Mr. & Mrs. Bachher',
+    parents: 'son of Mr.Sanjay Bachher & Mrs.Kajali Bachher',
     photo: '',
   },
 
@@ -30,7 +30,7 @@ export const wedding = {
   events: [
     {
       title: 'Aashirbaad',
-      date: '8 March 2027',
+      date: '8 October 2026',
       time: '11:00 AM onwards',
       note: 'Blessings ceremony with family elders — the sacred start of our union.',
     },
