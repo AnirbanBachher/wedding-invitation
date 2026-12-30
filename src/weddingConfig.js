@@ -76,6 +76,8 @@ export const wedding = {
     '/moment-4.jpg',
     '/moment-5.jpg',
     '/moment-6.jpg',
+    '/moment-7.jpg',
+    '/moment-8.jpg',
   ],
 
   closing:

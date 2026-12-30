@@ -475,11 +475,15 @@ a { color: inherit; }
   position: relative;
 }
 .video-section__inner { position: relative; z-index: 1; }
+
+/* Portrait video frame — narrow centered column */
 .video-section__frame {
   position: relative;
   display: inline-block;
-  width: min(760px, 94vw);
-  border-radius: 10px;
+  /* Portrait: max width capped so it doesn't become too wide */
+  width: min(380px, 90vw);
+  cursor: pointer;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow:
     0 0 0 2px var(--gold),
@@ -490,33 +494,58 @@ a { color: inherit; }
 .video-section__video {
   display: block;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 9/16;
   object-fit: cover;
   background: #000;
 }
-/* Sound toggle button */
+
+/* Controls overlay */
+.video-section__controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: rgba(0,0,0,0.15);
+}
+.video-section__controls--visible { opacity: 1; }
+
+/* Centre play/pause button */
+.video-section__play {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  border: 2px solid rgba(255,255,255,0.7);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, transform 0.15s;
+}
+.video-section__play:hover { background: rgba(192,0,26,0.75); transform: scale(1.08); }
+.video-section__play svg { width: 28px; height: 28px; }
+
+/* Sound toggle — bottom right */
 .video-section__sound {
   position: absolute;
-  bottom: 16px; right: 16px;
-  display: flex; align-items: center; gap: 6px;
+  bottom: 14px; right: 14px;
+  display: flex; align-items: center; gap: 5px;
   background: rgba(0,0,0,0.65);
   border: 1px solid rgba(255,255,255,0.25);
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.8);
   border-radius: 20px;
-  padding: 6px 14px 6px 10px;
-  font-size: 0.72rem;
+  padding: 5px 12px 5px 8px;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   cursor: pointer;
   backdrop-filter: blur(6px);
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .video-section__sound:hover,
-.video-section__sound--on {
-  background: rgba(192,0,26,0.75);
-  color: #fff;
-  border-color: var(--gold);
-}
-.video-section__sound svg { width: 16px; height: 16px; }
+.video-section__sound--on { background: rgba(192,0,26,0.8); color: #fff; border-color: var(--gold); }
+.video-section__sound svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 /* ── Gallery — real photos ───────────────────── */
 .gallery { background: var(--parchment); }
@@ -527,26 +556,21 @@ a { color: inherit; }
   gap: 0.6rem;
   margin-top: 2rem;
 }
-/* Make first and fourth photos span wider for visual variety */
-.gallery__item:nth-child(1),
-.gallery__item:nth-child(4) { grid-column: span 2; aspect-ratio: 16/9; }
-.gallery__item:nth-child(2),
-.gallery__item:nth-child(3),
-.gallery__item:nth-child(5),
-.gallery__item:nth-child(6) { aspect-ratio: 3/4; }
+/* Wide landscape spans — items 1,4,7 */
+.gallery__item:nth-child(3n+1) { grid-column: span 2; aspect-ratio: 3/2; }
+/* Portrait squares for the rest */
+.gallery__item:nth-child(3n+2),
+.gallery__item:nth-child(3n+3) { aspect-ratio: 2/3; }
 .gallery__item { margin: 0; border-radius: 8px; overflow: hidden; background: var(--red-bg); }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
 .gallery__item:hover img { transform: scale(1.05); }
 
 @media (max-width: 600px) {
   .gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 0.4rem; }
-  .gallery__item:nth-child(1),
-  .gallery__item:nth-child(4) { grid-column: span 2; aspect-ratio: 4/3; }
-  .gallery__item:nth-child(2),
-  .gallery__item:nth-child(3),
-  .gallery__item:nth-child(5),
-  .gallery__item:nth-child(6) { aspect-ratio: 1; }
-  .video-section__video { aspect-ratio: 9/16; }
+  .gallery__item:nth-child(3n+1) { grid-column: span 2; aspect-ratio: 4/3; }
+  .gallery__item:nth-child(3n+2),
+  .gallery__item:nth-child(3n+3) { aspect-ratio: 1; }
+  .video-section__frame { width: min(340px, 88vw); }
   .couple__photo { width: 180px; height: 230px; }
 }
 .events { background: var(--parchment); }
