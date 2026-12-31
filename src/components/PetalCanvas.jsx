@@ -52,7 +52,7 @@ export default function PetalCanvas() {
       }
     }
 
-    const petals = Array.from({ length: 38 }, () => makePetal())
+    const petals = Array.from({ length: 20 }, () => makePetal())
 
     // Draw a realistic 5-petal flower petal shape using bezier curves
     function drawPetalShape(ctx, sw, sh) {

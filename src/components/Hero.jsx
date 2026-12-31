@@ -59,7 +59,9 @@ export default function Hero({ entered }) {
       {/* ── Layer 1: full-viewport sticky image ── */}
       <div className="hero__scene-wrap">
         <div className="hero__bg">
-          <img src="/scene.jpg" alt="Bengali wedding illustration" className="hero__bg-img"/>
+          {/* mobile-first: portrait illustration; desktop: scene.jpg via CSS */}
+          <img src="/main-img.jpg" alt="Bengali wedding illustration" className="hero__bg-img hero__bg-img--mobile"/>
+          <img src="/scene.jpg" alt="Bengali wedding scene" className="hero__bg-img hero__bg-img--desktop"/>
           <div className="hero__bg-overlay"/>
         </div>
 
