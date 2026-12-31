@@ -601,93 +601,231 @@ a { color: inherit; }
   .gallery__item:nth-child(3n+3) { aspect-ratio: 1; }
   .video-section__frame { width: min(340px, 88vw); }
   .couple__photo { width: 180px; height: 230px; }
+
+  /* Event cards on small mobile */
+  .events__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .event-card__day { font-size: 2.8rem; }
+  .event-card__header { padding: 1.2rem 1.4rem 1rem; }
+  .event-card__title { font-size: 1.3rem; padding: 0.4rem 1.4rem 0; }
+  .event-card__ritual { padding: 0.3rem 1.4rem 0; }
+  .event-card__meta { padding: 0.6rem 1.4rem 0; }
+  .event-card__note { padding: 0.5rem 1.4rem 0; }
+  .event-card__cal { margin: 1rem 1.2rem 1.3rem; }
+  .event-card__ornament { padding: 0.6rem 1rem 0; }
 }
 /* ── Events ─────────────────────────────────── */
 .events { background: var(--parchment); }
-.events__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem; margin: 2.5rem 0 2rem; }
+.events__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem; margin: 2.5rem 0 2rem; }
 
+/* ── Event card — rich redesign ────────────── */
 .event-card {
   position: relative;
   padding: 0;
   background: var(--white);
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(192,0,26,0.09), 0 2px 8px rgba(0,0,0,0.06);
-  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.04),
+    0 12px 36px rgba(192,0,26,0.1),
+    0 0 0 1px rgba(0,0,0,0.04);
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s;
   display: flex;
   flex-direction: column;
+  border-top: 4px solid var(--card-color, var(--red));
 }
-.event-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(192,0,26,0.16); }
+.event-card:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow:
+    0 24px 56px rgba(192,0,26,0.18),
+    0 0 0 1px rgba(0,0,0,0.04);
+}
 
+/* Decorative SVG pattern (abs positioned) */
+.event-card__pattern {
+  position: absolute;
+  top: 0; right: 0;
+  width: 180px; height: 180px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+/* Top stripe — gradient from card color */
+.event-card__stripe {
+  height: 3px;
+  background: linear-gradient(to right, var(--card-color), var(--card-dark), transparent);
+  opacity: 0.6;
+  display: none; /* border-top handles it */
+}
+
+/* Header block: big date + Bengali label */
 .event-card__header {
-  background: var(--card-color, var(--red));
-  padding: 1.6rem 1.8rem 1.2rem;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 1.8rem 1.2rem;
+  background: var(--card-light, rgba(192,0,26,0.06));
+  border-bottom: 1px solid rgba(0,0,0,0.05);
 }
-.event-card__icon { font-size: 2.4rem; line-height: 1; }
-.event-card__bengali {
-  font-family: var(--bengali);
-  font-size: 1.1rem;
-  color: rgba(255,255,255,0.85);
-  letter-spacing: 0.05em;
+
+/* Giant date number */
+.event-card__date-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
-.event-card__title {
+.event-card__day {
   font-family: var(--serif);
-  font-size: 1.45rem;
+  font-size: 3.6rem;
+  font-weight: 600;
   color: var(--card-color, var(--red));
-  margin: 0;
-  padding: 1.2rem 1.8rem 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
-.event-card__divider {
-  height: 2px;
-  margin: 0.8rem 1.8rem;
-  background: linear-gradient(to right, var(--card-color, var(--red)), transparent);
-  opacity: 0.25;
-  border-radius: 1px;
-}
-.event-card__meta {
-  padding: 0 1.8rem;
+.event-card__month-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 0.8rem;
+  gap: 1px;
+  padding-bottom: 4px;
+}
+.event-card__month {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--card-color, var(--red));
+  text-transform: uppercase;
+}
+.event-card__year {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Bengali label block */
+.event-card__label-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-left: auto;
+}
+.event-card__icon-emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.event-card__bengali {
+  font-family: var(--bengali);
+  font-size: 1.05rem;
+  color: var(--card-color, var(--red));
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: right;
+}
+.event-card__bengali-sub {
+  font-family: var(--bengali);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  text-align: right;
+}
+
+/* Ornamental divider */
+.event-card__ornament {
+  position: relative;
+  z-index: 1;
+  padding: 0.8rem 1.4rem 0;
+  color: var(--card-color, var(--red));
+}
+.event-card__ornament svg { width: 100%; height: 12px; display: block; }
+
+/* Title */
+.event-card__title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  padding: 0.5rem 1.8rem 0;
+  letter-spacing: 0.01em;
+}
+
+/* Ritual tags */
+.event-card__ritual {
+  position: relative;
+  z-index: 1;
+  padding: 0.3rem 1.8rem 0;
+  font-family: var(--bengali);
+  font-size: 0.75rem;
+  color: var(--card-color, var(--red));
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+/* Meta rows */
+.event-card__meta {
+  position: relative;
+  z-index: 1;
+  padding: 0.8rem 1.8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 .event-card__meta-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--ink);
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
   font-weight: 500;
 }
 .event-card__meta-row svg { width: 14px; height: 14px; color: var(--card-color, var(--red)); flex-shrink: 0; }
+
+/* Note */
 .event-card__note {
-  padding: 0 1.8rem;
+  position: relative;
+  z-index: 1;
+  padding: 0.7rem 1.8rem 0;
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.87rem;
+  line-height: 1.65;
   flex: 1;
+  font-style: italic;
 }
+
+/* Add to Calendar CTA */
 .event-card__cal {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin: 1.2rem 1.8rem 1.5rem;
-  padding: 0.55rem 1rem;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 1.2rem 1.6rem 1.6rem;
+  padding: 0.65rem 1.2rem;
+  background: var(--card-light, rgba(192,0,26,0.06));
   border: 1.5px solid var(--card-color, var(--red));
-  border-radius: 20px;
+  border-radius: 999px;
   color: var(--card-color, var(--red));
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  font-weight: 700;
   text-decoration: none;
-  align-self: flex-start;
-  transition: background 0.2s, color 0.2s;
+  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s, transform 0.2s;
 }
-.event-card__cal:hover { background: var(--card-color, var(--red)); color: #fff; }
-.event-card__cal svg { width: 13px; height: 13px; }
+.event-card__cal:hover {
+  background: var(--card-color, var(--red));
+  color: #fff;
+  transform: scale(1.03);
+}
+.event-card__cal svg { width: 14px; height: 14px; }
 
 .events__dresscode { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 0.95rem; padding: 1.2rem 1.6rem; border: 1px dashed var(--line); border-radius: 10px; background: var(--red-bg); }
 
@@ -867,4 +1005,25 @@ a { color: inherit; }
   .hero__cta { gap: 0.6rem; }
   .hero__cta .btn { font-size: 0.7rem; padding: 0.6rem 1.2rem; }
   .gate { font-size: 14px; }
+
+  /* Couple section */
+  .couple__grid { flex-direction: column; align-items: center; gap: 2rem; }
+  .couple__card { width: 100%; max-width: 280px; flex: none; }
+  .couple__photo { width: 200px; height: 260px; }
+
+  /* Events grid */
+  .events__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+  /* Section padding reduction on mobile */
+  .section { padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 4vw, 1.5rem); }
+
+  /* Invitation text */
+  .invitation__text { font-size: 1.05rem; }
+
+  /* Gallery: 7th item override for mobile */
+  .gallery__item:nth-child(7) { grid-column: span 1; aspect-ratio: 1; }
+  .gallery__item:nth-child(8) { grid-column: span 2; aspect-ratio: 4/3; }
+
+  /* Video section */
+  .video-section { padding: 2.5rem 1rem; }
 }
