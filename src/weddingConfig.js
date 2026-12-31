@@ -7,12 +7,12 @@ export const wedding = {
   // The couple
   bride: {
     name: 'Manisha',
-    parents: 'Daughter of Mr.Kanak Kumar Giri & Mrs. Kaveri Giri',
+    parents: 'Mr. Kanak Kumar Giri & Mrs. Kaveri Giri',
     photo: '/profile-manisha.jpg',
   },
   groom: {
     name: 'Anirban',
-    parents: 'Son of Mr.Sanjay Bachher & Mrs.Kajali Bachher',
+    parents: 'Mr. Sanjay Bachher & Mrs. Kajali Bachher',
     photo: '/profile-anirban.jpg',
   },
 
@@ -31,25 +31,28 @@ export const wedding = {
     {
       title: 'Aashirbaad',
       date: '8 October 2026',
+      isoDate: '2026-10-08',
       time: '11:00 AM onwards',
       note: 'Blessings ceremony with family elders — the sacred start of our union.',
     },
     {
       title: 'Wedding Ceremony',
       date: '9 March 2027',
+      isoDate: '2027-03-09',
       time: '6:00 PM onwards',
       note: 'The main Bengali wedding rituals — shubho drishti, sindoor daan & saptapadi.',
     },
     {
       title: 'Reception',
       date: '11 March 2027',
+      isoDate: '2027-03-11',
       time: '6:00 PM onwards',
       note: 'An evening of celebration, music and dinner with family and friends.',
     },
   ],
 
   dressCode:
-    'We warmly encourage traditional attire — sarees, dhotis, kurtas, and ethnic festive wear in warm reds, yellows and whites. Coordinated photos are a cherished part of our celebration.',
+    'We warmly encourage traditional attire — sarees, dhotis, kurtas, and ethnic festive wear in warm reds, yellows and whites.',
 
   // Venue
   venue: {
@@ -58,14 +61,6 @@ export const wedding = {
     blurb:
       'A serene and sacred setting nestled amid greenery — the perfect backdrop for the beginning of a beautiful new chapter.',
     mapsUrl: 'https://maps.google.com/?q=Surya+Mandir+Jamshedpur',
-  },
-
-  // RSVP — a mailto that opens the guest's email app, or paste a Google Form URL
-  rsvp: {
-    useForm: false, // set true and fill formUrl to use a form instead of email
-    formUrl: '',
-    email: 'rsvp@example.com',
-    deadline: 'by 15 February 2027',
   },
 
   // Gallery — moments photos
@@ -78,6 +73,9 @@ export const wedding = {
     '/moment-6.jpg',
     '/moment-7.jpg',
     '/moment-8.jpg',
+    '/moment-9.jpg',
+    '/moment-10.jpg',
+    '/moment-11.jpg',
   ],
 
   closing:

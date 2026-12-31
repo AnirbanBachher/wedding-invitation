@@ -6,7 +6,7 @@ const links = [
   { href: '#story', label: 'Couple' },
   { href: '#events', label: 'Events' },
   { href: '#venue', label: 'Venue' },
-  { href: '#rsvp', label: 'RSVP' },
+  { href: '#gallery', label: 'Gallery' },
 ]
 
 export default function Nav() {

@@ -8,7 +8,6 @@ import Couple from './components/Couple.jsx'
 import Events from './components/Events.jsx'
 import Venue from './components/Venue.jsx'
 import Gallery from './components/Gallery.jsx'
-import Rsvp from './components/Rsvp.jsx'
 import Footer from './components/Footer.jsx'
 import PetalCanvas from './components/PetalCanvas.jsx'
 import SparkleCanvas from './components/SparkleCanvas.jsx'
@@ -33,7 +32,6 @@ export default function App() {
         <Events />
         <Venue />
         <Gallery />
-        <Rsvp />
       </main>
       <Footer />
     </>

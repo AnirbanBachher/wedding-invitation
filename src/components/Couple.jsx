@@ -26,7 +26,10 @@ function Portrait({ person }) {
         )}
       </div>
       <h3 className="couple__name">{person.name}</h3>
-      <p className="couple__parents">{person.parents}</p>
+      <div className="couple__parents">
+        <span className="couple__parents-label">Beloved child of</span>
+        <span className="couple__parents-names">{person.parents}</span>
+      </div>
     </div>
   )
 }
