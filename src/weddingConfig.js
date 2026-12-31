@@ -31,7 +31,7 @@ export const wedding = {
     {
       title: 'Aashirbaad',
       date: '7 November 2026',
-      isoDate: '2026-10-08',
+      isoDate: '2026-11-07',
       time: '11:00 AM onwards',
       note: 'Blessings ceremony with family elders — the sacred start of our union.',
     },
