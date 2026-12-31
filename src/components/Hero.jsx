@@ -107,7 +107,6 @@ export default function Hero({ entered }) {
 
             <div className="hero__cta">
               <a href="#events" className="btn">View Events</a>
-              <a href="#rsvp" className="btn btn--ghost">RSVP</a>
             </div>
 
           </div>
