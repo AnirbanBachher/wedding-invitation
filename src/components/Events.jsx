@@ -9,10 +9,10 @@ const eventMeta = {
     colorDark: '#8b0014',
     colorLight: 'rgba(192,0,26,0.08)',
     patternColor: 'rgba(192,0,26,0.06)',
-    day: '08',
-    month: 'OCT',
+    day: '07',
+    month: 'NOV',
     year: '2026',
-    monthBn: 'অক্টোবর',
+    monthBn: 'নভেম্বর',
     ritual: 'পারিবারিক আচার',
   },
   'Wedding Ceremony': {
